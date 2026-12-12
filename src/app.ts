@@ -19,6 +19,12 @@ app.use(json())
 app.use(cookieParser())
 app.use(requestLogger)
 
+app.get('/crash-test', () => {
+  setTimeout(() => {
+    throw new Error('Сервер сейчас упадёт')
+  }, 0)
+})
+
 // Роуты, не требующие авторизации
 app.post('/signin', loginValidate, login)
 app.post('/signup', createUserValidate, createUser)
