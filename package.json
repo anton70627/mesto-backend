@@ -22,7 +22,6 @@
     }
   },
   "packageManager": "pnpm@12.6.0",
-  "type": "module",
   "devDependencies": {
     "@types/cookie-parser": "1.4.10",
     "@types/express": "5.0.6",
