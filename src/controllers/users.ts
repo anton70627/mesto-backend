@@ -31,7 +31,7 @@ export const login = async (request: Request<{}, {}, LoginBody>, response: Respo
         maxAge: COOKIE_MAX_AGE,
         httpOnly: true,
       },
-    ).end()
+    ).send({ token })
   } catch (error) {
     next(error)
   }
