@@ -5,7 +5,12 @@ import { UnauthorizedError } from '../errors/UnauthorizedError'
 import { isVerifiedUserPayload } from '../services/isVerifiedUserPayload'
 
 export const auth = (request: Request, _: Response, next: NextFunction) => {
-  const { token } = request.cookies
+  const { authorization } = request.headers
+  let token = request.cookies?.token
+
+  if (!token && authorization && authorization.startsWith('Bearer ')) {
+    token = authorization.replace('Bearer ', '')
+  }
 
   if (!token) {
     throw new UnauthorizedError(getReasonPhrase(StatusCodes.UNAUTHORIZED))
