@@ -18,8 +18,8 @@ const app = express()
 
 app.use(cors({
   origin: [
-    'http://http://mesto.app.nomorepartiessite.ru',
-    'https://http://mesto.app.nomorepartiessite.ru',
+    'http://mesto.app.nomorepartiessite.ru',
+    'https://mesto.app.nomorepartiessite.ru',
     'http://localhost:3000',
   ],
   credentials: true, // нужно, если используете куки
