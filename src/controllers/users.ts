@@ -24,7 +24,7 @@ export const login = async (request: Request<{}, {}, LoginBody>, response: Respo
 
     const token = getJwtToken(user.id)
 
-    response.status(StatusCodes.NO_CONTENT).cookie(
+    response.cookie(
       'token',
       token,
       {
